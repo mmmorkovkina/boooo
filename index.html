@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Зимняя борзая!</title><style>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Зимние собачки!</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .35s}
 #snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
@@ -7,56 +7,58 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
 #start-btn{position:relative;z-index:2;background:#d99b66;color:#fff;border:none;padding:18px 42px;font-size:22px;font-weight:600;border-radius:50px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3);transition:transform .2s,background .2s}
 #start-btn:hover{background:#c98952;transform:scale(1.06)}
 #start-btn:active{transform:scale(.96)}
-#borzoi{display:none;position:relative;z-index:2;width:280px;cursor:pointer;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
+#pet-box{display:none;position:relative;z-index:2;width:280px;cursor:pointer;animation:popIn .55s cubic-bezier(.34,1.56,.64,1) forwards}
 @keyframes popIn{0%{opacity:0;transform:scale(.4) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-#borzoi svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
+#pet-box svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
 @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 @keyframes barkHead{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-6px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
 @keyframes wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-22deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-18deg)}}
 @keyframes tailWag{0%,100%{transform:rotate(0deg)}50%{transform:rotate(18deg)}}
 @keyframes heartFly{0%{opacity:1;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-60px) scale(1.4)}}
 @keyframes barkFly{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0deg)}20%{opacity:1;transform:translate(calc(var(--tx)*.25),calc(var(--ty)*.25)) scale(1.1) rotate(var(--rot))}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.95) rotate(var(--rot))}}
-.head{transform-origin:100px 115px;animation:breathe 3s ease-in-out infinite}
+.head{transform-origin:100px 110px;animation:breathe 3s ease-in-out infinite}
 .is-barking .head{animation:barkHead .3s ease-out}
-.paw{transform-origin:128px 158px;animation:wave 2.2s ease-in-out infinite}
+.paw{transform-origin:130px 158px;animation:wave 2.2s ease-in-out infinite}
 .is-petted .paw{animation-duration:.65s}
-.tail{transform-origin:65px 175px;animation:tailWag 1.6s ease-in-out infinite}
+.tail{transform-origin:64px 168px;animation:tailWag 1.6s ease-in-out infinite}
 .is-petted .tail,.is-barking .tail{animation-duration:.3s}
 .eye-h,.mouth-b{display:none}
 .is-petted .eye-n,.is-barking .mouth-n{display:none}
 .is-petted .eye-h,.is-barking .mouth-b{display:block}
-.heart{position:absolute;color:#ff5a79;font-size:24px;pointer-events:none;animation:heartFly 1.1s ease-out forwards}
+.heart{position:absolute;color:#ff5a79;font-size:24px;pointer-events:none;animation:heartFly 1.1s ease-out forwards;z-index:12}
 .bark{position:absolute;background:#fff;color:#3d352e;border:2px solid #3d352e;padding:4px 12px;border-radius:16px;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:barkFly 1s cubic-bezier(.22,1,.36,1) forwards;z-index:10}
-.ctrl-btn{position:absolute;top:10px;background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.1);border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.9;transition:opacity .2s,transform .2s;z-index:5}
-.bg-btn{left:10px}.snow-btn{left:50%;transform:translateX(-50%)}.coat-btn{right:10px}
-.bg-btn:hover,.coat-btn:hover{opacity:1;transform:scale(1.1)}
-.snow-btn:hover{opacity:1;transform:translateX(-50%) scale(1.1)}
+.ctrls{position:absolute;top:-12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:15}
+.ctrl-btn{background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.12);border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.18);transition:transform .2s,opacity .2s}
+.ctrl-btn:hover{transform:scale(1.12)}
 .snow-off{opacity:.45}
-#ny-msg{display:none;position:absolute;top:-54px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:26px;font-weight:900;letter-spacing:.5px;text-shadow:0 3px 10px rgba(0,0,0,.45);animation:nyPop .6s cubic-bezier(.34,1.56,.64,1) forwards,nyGlow 2.5s ease-in-out infinite;pointer-events:none;z-index:15}
+#ny-msg{display:none;position:absolute;top:-62px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:26px;font-weight:900;letter-spacing:.5px;text-shadow:0 3px 10px rgba(0,0,0,.45);animation:nyPop .6s cubic-bezier(.34,1.56,.64,1) forwards,nyGlow 2.5s ease-in-out infinite;pointer-events:none;z-index:15}
 @keyframes nyPop{0%{opacity:0;transform:translate(-50%,15px) scale(.4)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
 @keyframes nyGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
-@media(max-width:480px){#borzoi{width:230px}#ny-msg{font-size:22px;top:-46px}}
+@media(max-width:480px){#pet-box{width:235px}#ny-msg{font-size:22px;top:-54px}}
 </style></head><body>
 <div id="snow-wrap"></div>
 <button id="start-btn" type="button">тыкни</button>
-<div id="borzoi">
+<div id="pet-box">
   <div id="ny-msg"><span style="color:#ff6b8b">С </span><span style="color:#ffd166">Но</span><span style="color:#06d6a0">вы</span><span style="color:#4cc9f0">м </span><span style="color:#ff9f1c">Го</span><span style="color:#c77dff">до</span><span style="color:#ff595e">м!</span></div>
-  <button class="ctrl-btn bg-btn" type="button" title="Сменить фон">🖼️</button>
-  <button class="ctrl-btn snow-btn" type="button" title="Снег">❄️</button>
-  <button class="ctrl-btn coat-btn" type="button" title="Сменить окрас">🎨</button>
-  <svg viewBox="0 0 200 220">
+  <div class="ctrls">
+    <button class="ctrl-btn bg-btn" type="button" title="Сменить фон">🖼️</button>
+    <button class="ctrl-btn snow-btn" type="button" title="Снег">❄️</button>
+    <button class="ctrl-btn breed-btn" type="button" title="Сменить собаку">🐕</button>
+    <button class="ctrl-btn coat-btn" type="button" title="Сменить окрас">🎨</button>
+  </div>
+  <svg id="svg-borzoi" viewBox="0 0 200 220">
     <path class="tail" d="M 65 175 Q 30 165 25 135 Q 23 125 32 130 Q 42 155 68 168 Z" fill="#F4EFE6" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M 68 195 C 62 155, 72 115, 100 115 C 128 115, 138 155, 132 195 Z" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.5"/>
-    <path class="spot" d="M 66 165 C 66 145, 76 130, 88 135 C 94 148, 84 172, 66 175 Z" fill="#D99B66"/>
+    <path class="b-spot" d="M 66 165 C 66 145, 76 130, 88 135 C 94 148, 84 172, 66 175 Z" fill="#D99B66"/>
     <path d="M 80 128 Q 90 142 100 134 Q 110 142 120 128 Q 115 152 100 158 Q 85 152 80 128 Z" fill="#FAF7F2" stroke="#3D352E" stroke-width="2" stroke-linejoin="round"/>
     <path d="M 78 162 L 75 198 C 75 204, 89 204, 89 198 L 91 165" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.5" stroke-linecap="round"/>
     <g class="paw"><path d="M 122 162 L 146 136 C 151 131, 160 139, 155 145 L 130 172" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="140" r="2" fill="#F2A6B3"/><circle cx="146" cy="137" r="1.5" fill="#F2A6B3"/><circle cx="153" cy="143" r="1.5" fill="#F2A6B3"/></g>
     <g class="head">
-      <path class="spot" d="M 76 62 C 56 58, 46 74, 56 88 C 64 96, 74 84, 78 74 Z" fill="#D99B66" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
-      <path class="spot" d="M 124 62 C 144 58, 154 74, 144 88 C 136 96, 126 84, 122 74 Z" fill="#D99B66" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="b-spot" d="M 76 62 C 56 58, 46 74, 56 88 C 64 96, 74 84, 78 74 Z" fill="#D99B66" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="b-spot" d="M 124 62 C 144 58, 154 74, 144 88 C 136 96, 126 84, 122 74 Z" fill="#D99B66" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M 78 118 L 76 72 C 76 50, 124 50, 124 72 L 122 118" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.5"/>
-      <path class="spot" d="M 76 72 C 76 54, 92 52, 95 66 C 95 76, 84 82, 76 78 Z" fill="#D99B66"/>
-      <path class="spot" d="M 124 72 C 124 54, 108 52, 105 66 C 105 76, 116 82, 124 78 Z" fill="#D99B66"/>
+      <path class="b-spot" d="M 76 72 C 76 54, 92 52, 95 66 C 95 76, 84 82, 76 78 Z" fill="#D99B66"/>
+      <path class="b-spot" d="M 124 72 C 124 54, 108 52, 105 66 C 105 76, 116 82, 124 78 Z" fill="#D99B66"/>
       <path d="M 85 78 L 89 112 C 91 122, 109 122, 111 112 L 115 78" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.3" stroke-linejoin="round"/>
       <path d="M 94 76 L 95 108 M 106 76 L 105 108" stroke="#E6DFD5" stroke-width="1.5" stroke-linecap="round"/>
       <g class="eye-n"><ellipse cx="86" cy="74" rx="4.2" ry="5" fill="#2B211A"/><circle cx="84.5" cy="72" r="1.5" fill="#FFFFFF"/><ellipse cx="114" cy="74" rx="4.2" ry="5" fill="#2B211A"/><circle cx="112.5" cy="72" r="1.5" fill="#FFFFFF"/></g>
@@ -67,58 +69,56 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
       <g class="mouth-b"><ellipse cx="100" cy="122" rx="4.5" ry="5" fill="#592328" stroke="#2B211A" stroke-width="1.5"/><path d="M 97 123 Q 100 120 103 123 Q 101.5 126 100 126 Q 98.5 126 97 123 Z" fill="#F28B9C"/></g>
     </g>
   </svg>
+  <svg id="svg-pek" viewBox="0 0 200 220" style="display:none">
+    <path class="tail p-mane" d="M 65 162 C 32 155, 22 118, 46 102 C 58 95, 68 110, 62 126 C 72 132, 74 150, 65 162 Z" fill="#F2C88B" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="p-body" d="M 56 192 C 50 155, 62 122, 100 122 C 138 122, 150 155, 144 192 Z" fill="#E39D54" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="p-mane" d="M 48 122 Q 42 138 56 146 Q 60 162 78 162 Q 90 174 100 166 Q 110 174 122 162 Q 140 162 144 146 Q 158 138 152 122 Z" fill="#F2C88B" stroke="#362820" stroke-width="2.3" stroke-linejoin="round"/>
+    <path class="p-mane" d="M 70 165 L 68 194 C 68 201, 88 201, 88 194 L 90 168" fill="#F2C88B" stroke="#362820" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 74 199 L 74 194 M 81 199 L 81 194" stroke="#362820" stroke-width="1.8" stroke-linecap="round"/>
+    <g class="paw"><path class="p-mane" d="M 124 162 L 152 140 C 158 135, 168 145, 161 152 L 132 175" fill="#F2C88B" stroke="#362820" stroke-width="2.5" stroke-linecap="round"/><circle cx="155" cy="145" r="2.5" fill="#F2A6B3"/><circle cx="151" cy="141" r="1.6" fill="#F2A6B3"/><circle cx="159" cy="148" r="1.6" fill="#F2A6B3"/></g>
+    <g class="head">
+      <path class="p-ear" d="M 62 66 C 42 72, 34 106, 44 126 C 52 134, 64 122, 66 104 Z" fill="#4A352A" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="p-ear" d="M 138 66 C 158 72, 166 106, 156 126 C 148 134, 136 122, 134 104 Z" fill="#4A352A" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="p-body" d="M 56 96 C 52 64, 72 50, 100 50 C 128 50, 148 64, 144 96 C 142 118, 124 128, 100 128 C 76 128, 58 118, 56 96 Z" fill="#E39D54" stroke="#362820" stroke-width="2.5"/>
+      <path class="p-mask" d="M 68 88 C 68 72, 132 72, 132 88 C 134 108, 118 122, 100 122 C 82 122, 66 108, 68 88 Z" fill="#4A352A"/>
+      <g class="eye-n"><circle cx="78" cy="86" r="8.5" fill="#1E1510"/><circle cx="75.5" cy="83" r="3" fill="#FFFFFF"/><circle cx="80.5" cy="88.5" r="1.3" fill="#FFFFFF"/><circle cx="122" cy="86" r="8.5" fill="#1E1510"/><circle cx="119.5" cy="83" r="3" fill="#FFFFFF"/><circle cx="124.5" cy="88.5" r="1.3" fill="#FFFFFF"/></g>
+      <g class="eye-h"><path d="M 70 87 Q 78 77 86 87" fill="none" stroke="#FFF4E6" stroke-width="3" stroke-linecap="round"/><path d="M 114 87 Q 122 77 130 87" fill="none" stroke="#FFF4E6" stroke-width="3" stroke-linecap="round"/></g>
+      <ellipse cx="67" cy="98" rx="5" ry="2.8" fill="#FF8FA3" opacity="0.7"/><ellipse cx="133" cy="98" rx="5" ry="2.8" fill="#FF8FA3" opacity="0.7"/>
+      <path d="M 90 88 Q 100 84 110 88" fill="none" stroke="#241812" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="100" cy="95" rx="7.5" ry="4.8" fill="#1A110C"/><circle cx="97" cy="94.5" r="1.4" fill="#5E4C43"/><circle cx="103" cy="94.5" r="1.4" fill="#5E4C43"/>
+      <g class="mouth-n"><path d="M 88 103 Q 95 107 100 101 Q 105 107 112 103" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round"/><path d="M 96 104 Q 100 113 104 104 Z" fill="#FF8FA3"/></g>
+      <g class="mouth-b"><ellipse cx="100" cy="107" rx="6.5" ry="6" fill="#591C22" stroke="#1A110C" stroke-width="1.6"/><path d="M 95 108 Q 100 104 105 108 Q 102.5 113 100 113 Q 97.5 113 95 108 Z" fill="#FF8FA3"/></g>
+    </g>
+  </svg>
 </div>
 <script>
-const btn=document.getElementById('start-btn'),box=document.getElementById('borzoi'),nyMsg=document.getElementById('ny-msg'),snowWrap=document.getElementById('snow-wrap'),coatBtn=box.querySelector('.coat-btn'),bgBtn=box.querySelector('.bg-btn'),snowBtn=box.querySelector('.snow-btn'),spots=box.querySelectorAll('.spot');
+const btn=document.getElementById('start-btn'),box=document.getElementById('pet-box'),nyMsg=document.getElementById('ny-msg'),snowWrap=document.getElementById('snow-wrap'),svgB=document.getElementById('svg-borzoi'),svgP=document.getElementById('svg-pek');
 btn.onclick=()=>{btn.style.display='none';box.style.display='block'};
-const coats=['#D99B66','#8C857B','#3E3A37','#F2E8DC'],bgs=['#1e293b','#2c3e50','#1f3a3d','#34293f','#3b4a5e','#463834'];
-let cIdx=0,bgIdx=0,snowOn=true,clicks=0;
-coatBtn.onclick=e=>{e.stopPropagation();cIdx=(cIdx+1)%coats.length;spots.forEach(s=>s.setAttribute('fill',coats[cIdx]))};
-bgBtn.onclick=e=>{e.stopPropagation();bgIdx=(bgIdx+1)%bgs.length;document.body.style.background=bgs[bgIdx]};
+const bCoats=['#D99B66','#8C857B','#3E3A37','#F2E8DC'],pCoats=[{b:'#E39D54',m:'#F2C88B',e:'#4A352A',k:'#4A352A'},{b:'#F0D5A8',m:'#FAF0DC',e:'#6E5341',k:'#594233'},{b:'#A66A3E',m:'#C98E5B',e:'#2B1D16',k:'#2B1D16'},{b:'#38322E',m:'#544C46',e:'#1F1B18',k:'#26211E'},{b:'#FFFFFF',m:'#FAF7F2',e:'#C97A3D',k:'#4A352A'}],bgs=['#1e293b','#2c3e50','#1f3a3d','#34293f','#3b4a5e','#463834'];
+let isPek=false,bIdx=0,pIdx=0,bgIdx=0,snowOn=true,clicks=0;
+box.querySelector('.breed-btn').onclick=e=>{
+  e.stopPropagation();isPek=!isPek;
+  svgB.style.display=isPek?'none':'block';svgP.style.display=isPek?'block':'none';
+  box.style.animation='none';void box.offsetWidth;box.style.animation='popIn .45s cubic-bezier(.34,1.56,.64,1) forwards';
+};
+box.querySelector('.coat-btn').onclick=e=>{
+  e.stopPropagation();
+  if(!isPek){bIdx=(bIdx+1)%bCoats.length;svgB.querySelectorAll('.b-spot').forEach(s=>s.setAttribute('fill',bCoats[bIdx]))}
+  else{pIdx=(pIdx+1)%pCoats.length;const c=pCoats[pIdx];svgP.querySelectorAll('.p-body').forEach(el=>el.setAttribute('fill',c.b));svgP.querySelectorAll('.p-mane').forEach(el=>el.setAttribute('fill',c.m));svgP.querySelectorAll('.p-ear').forEach(el=>el.setAttribute('fill',c.e));svgP.querySelectorAll('.p-mask').forEach(el=>el.setAttribute('fill',c.k))}
+};
+box.querySelector('.bg-btn').onclick=e=>{e.stopPropagation();bgIdx=(bgIdx+1)%bgs.length;document.body.style.background=bgs[bgIdx]};
+const snowBtn=box.querySelector('.snow-btn');
 snowBtn.onclick=e=>{e.stopPropagation();snowOn=!snowOn;snowBtn.classList.toggle('snow-off',!snowOn);if(!snowOn)snowWrap.innerHTML=''};
 const flakes=['❄','❅','❆','•'];
-setInterval(()=>{
-  if(!snowOn||document.hidden)return;
-  const f=document.createElement('span');f.className='flake';f.textContent=flakes[Math.floor(Math.random()*flakes.length)];
-  f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(11+Math.random()*14)+'px';f.style.opacity=(0.6+Math.random()*0.4).toFixed(2);
-  f.style.setProperty('--drift',(-35+Math.random()*70)+'px');
-  const dur=4.5+Math.random()*4.5;f.style.animationDuration=dur+'s';
-  snowWrap.appendChild(f);setTimeout(()=>f.remove(),dur*1000);
-},240);
+setInterval(()=>{if(!snowOn||document.hidden)return;const f=document.createElement('span');f.className='flake';f.textContent=flakes[Math.floor(Math.random()*flakes.length)];f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(11+Math.random()*14)+'px';f.style.opacity=(0.6+Math.random()*0.4).toFixed(2);f.style.setProperty('--drift',(-35+Math.random()*70)+'px');const dur=4.5+Math.random()*4.5;f.style.animationDuration=dur+'s';snowWrap.appendChild(f);setTimeout(()=>f.remove(),dur*1000)},240);
 let petT,lastH=0;
-function pet(x,y){
-  box.classList.add('is-petted');clearTimeout(petT);petT=setTimeout(()=>box.classList.remove('is-petted'),900);
-  if(Date.now()-lastH>240){
-    lastH=Date.now();const r=box.getBoundingClientRect(),h=document.createElement('span');
-    h.className='heart';h.textContent='❤';h.style.left=(x-r.left-10)+'px';h.style.top=(y-r.top-12)+'px';
-    box.appendChild(h);setTimeout(()=>h.remove(),1100);
-  }
-}
-let barkT,lastB=0;
-const words=['гав!','гав-гав!','гав!','тяф!','гав-гав!'];
-function bark(){
-  if(Date.now()-lastB<150)return;lastB=Date.now();
-  clicks++;if(clicks===3)nyMsg.style.display='block';
-  box.classList.remove('is-barking');void box.offsetWidth;box.classList.add('is-barking');
-  clearTimeout(barkT);barkT=setTimeout(()=>box.classList.remove('is-barking'),320);
-  const n=2+Math.floor(Math.random()*2);
-  for(let i=0;i<n;i++){
-    const b=document.createElement('div');b.className='bark';b.textContent=words[Math.floor(Math.random()*words.length)];
-    b.style.left=(box.offsetWidth*.5-28)+'px';b.style.top=(box.offsetHeight*.52)+'px';
-    const side=i%2===0?-1:1;
-    b.style.setProperty('--tx',side*(75+Math.random()*85)+'px');
-    b.style.setProperty('--ty',(-45-Math.random()*90)+'px');
-    b.style.setProperty('--rot',side*(8+Math.random()*16)+'deg');
-    box.appendChild(b);setTimeout(()=>b.remove(),1000);
-  }
-}
-box.addEventListener('click',bark);
-box.addEventListener('mousemove',e=>pet(e.clientX,e.clientY));
-let moved=false;
-box.addEventListener('touchstart',()=>{moved=false},{passive:true});
-box.addEventListener('touchmove',e=>{moved=true;const t=e.touches.item(0);if(t)pet(t.clientX,t.clientY)},{passive:true});
-box.addEventListener('touchend',e=>{if(!moved&&!e.target.classList.contains('ctrl-btn'))bark()});
+function pet(x,y){box.classList.add('is-petted');clearTimeout(petT);petT=setTimeout(()=>box.classList.remove('is-petted'),900);if(Date.now()-lastH>240){lastH=Date.now();const r=box.getBoundingClientRect(),h=document.createElement('span');h.className='heart';h.textContent='❤';h.style.left=(x-r.left-10)+'px';h.style.top=(y-r.top-12)+'px';box.appendChild(h);setTimeout(()=>h.remove(),1100)}}
+let barkT,lastB=0;const words=['гав!','гав-гав!','тяф!','гав!','тяф-тяф!'];
+function bark(){if(Date.now()-lastB<150)return;lastB=Date.now();clicks++;if(clicks===3)nyMsg.style.display='block';box.classList.remove('is-barking');void box.offsetWidth;box.classList.add('is-barking');clearTimeout(barkT);barkT=setTimeout(()=>box.classList.remove('is-barking'),320);const n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++){const b=document.createElement('div');b.className='bark';b.textContent=words[Math.floor(Math.random()*words.length)];b.style.left=(box.offsetWidth*.5-28)+'px';b.style.top=(box.offsetHeight*.5)+'px';const side=i%2===0?-1:1;b.style.setProperty('--tx',side*(75+Math.random()*85)+'px');b.style.setProperty('--ty',(-45-Math.random()*90)+'px');b.style.setProperty('--rot',side*(8+Math.random()*16)+'deg');box.appendChild(b);setTimeout(()=>b.remove(),1000)}}
+box.addEventListener('click',bark);box.addEventListener('mousemove',e=>pet(e.clientX,e.clientY));
+let moved=false;box.addEventListener('touchstart',()=>{moved=false},{passive:true});box.addEventListener('touchmove',e=>{moved=true;const t=e.touches.item(0);if(t)pet(t.clientX,t.clientY)},{passive:true});box.addEventListener('touchend',e=>{if(!moved&&!e.target.classList.contains('ctrl-btn'))bark()});
 </script></body></html>
+
 
 
 
