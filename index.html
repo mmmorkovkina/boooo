@@ -6,7 +6,7 @@
 <title>Зимняя борзая!</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#eef5fc;color:#2c2623;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
+body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;color:#2c2623;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .3s}
 #snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(130,170,210,.55);animation:snowFall linear forwards}
 @keyframes snowFall{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(var(--drift),106vh) rotate(360deg)}}
@@ -88,7 +88,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#eef5fc;color:#2c
 <script>
 const btn=document.getElementById('start-btn'),box=document.getElementById('borzoi'),snowWrap=document.getElementById('snow-wrap'),coatBtn=box.querySelector('.coat-btn'),bgBtn=box.querySelector('.bg-btn'),snowBtn=box.querySelector('.snow-btn'),spots=box.querySelectorAll('.spot');
 btn.onclick=()=>{btn.style.display='none';box.style.display='block'};
-const coats=['#D99B66','#8C857B','#3E3A37','#F2E8DC'],bgs=['#eef5fc','#232b38','#faf7f2','#fdf0f3','#eff8f1','#f3effa'];
+const coats=['#D99B66','#8C857B','#3E3A37','#F2E8DC'],bgs=['#1e293b', '#2c3e50', '#1f3a3d', '#34293f', '#3b4a5e', '#463834'];
 let cIdx=0,bgIdx=0,snowOn=true;
 coatBtn.onclick=e=>{e.stopPropagation();cIdx=(cIdx+1)%coats.length;spots.forEach(s=>s.setAttribute('fill',coats[cIdx]))};
 bgBtn.onclick=e=>{e.stopPropagation();bgIdx=(bgIdx+1)%bgs.length;document.body.style.background=bgs[bgIdx]};
