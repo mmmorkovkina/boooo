@@ -129,7 +129,8 @@ function bark(){
   for(let i=0;i<n;i++){
     const b=document.createElement('div');b.className='bark';b.textContent=words[Math.floor(Math.random()*words.length)];
     b.style.left=(box.offsetWidth*.5-28)+'px';b.style.top=(box.offsetHeight*.52)+'px';
-    const side=i%2===0?-1:1;    b.style.setProperty('--tx',side*(75+Math.random()*85)+'px');
+    const side=i%2===0?-1:1;    
+    b.style.setProperty('--tx',side*(75+Math.random()*85)+'px');
     b.style.setProperty('--ty',(-45-Math.random()*90)+'px');
     b.style.setProperty('--rot',side*(8+Math.random()*16)+'deg');
     box.appendChild(b);setTimeout(()=>b.remove(),1000);
