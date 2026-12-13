@@ -18,9 +18,9 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
 @keyframes barkFly{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0deg)}20%{opacity:1;transform:translate(calc(var(--tx)*.25),calc(var(--ty)*.25)) scale(1.1) rotate(var(--rot))}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.95) rotate(var(--rot))}}
 .head{transform-origin:100px 110px;animation:breathe 3s ease-in-out infinite}
 .is-barking .head{animation:barkHead .3s ease-out}
-.paw{transform-origin:130px 158px;animation:wave 2.2s ease-in-out infinite}
+.paw{transform-origin:135px 160px;animation:wave 2.2s ease-in-out infinite}
 .is-petted .paw{animation-duration:.65s}
-.tail{transform-origin:64px 168px;animation:tailWag 1.6s ease-in-out infinite}
+.tail{transform-origin:60px 165px;animation:tailWag 1.6s ease-in-out infinite}
 .is-petted .tail,.is-barking .tail{animation-duration:.3s}
 .eye-h,.mouth-b{display:none}
 .is-petted .eye-n,.is-barking .mouth-n{display:none}
@@ -46,7 +46,8 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
     <button class="ctrl-btn breed-btn" type="button" title="Сменить собаку">🐕</button>
     <button class="ctrl-btn coat-btn" type="button" title="Сменить окрас">🎨</button>
   </div>
-  <svg id="svg-borzoi" viewBox="0 0 200 220">
+  <!-- 1. Русская борзая -->
+  <svg id="svg-borzoi" class="dog-svg" viewBox="0 0 200 220">
     <path class="tail" d="M 65 175 Q 30 165 25 135 Q 23 125 32 130 Q 42 155 68 168 Z" fill="#F4EFE6" stroke="#3D352E" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M 68 195 C 62 155, 72 115, 100 115 C 128 115, 138 155, 132 195 Z" fill="#FFFFFF" stroke="#3D352E" stroke-width="2.5"/>
     <path class="b-spot" d="M 66 165 C 66 145, 76 130, 88 135 C 94 148, 84 172, 66 175 Z" fill="#D99B66"/>
@@ -69,7 +70,8 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
       <g class="mouth-b"><ellipse cx="100" cy="122" rx="4.5" ry="5" fill="#592328" stroke="#2B211A" stroke-width="1.5"/><path d="M 97 123 Q 100 120 103 123 Q 101.5 126 100 126 Q 98.5 126 97 123 Z" fill="#F28B9C"/></g>
     </g>
   </svg>
-  <svg id="svg-pek" viewBox="0 0 200 220" style="display:none">
+  <!-- 2. Пекинес -->
+  <svg id="svg-pek" class="dog-svg" viewBox="0 0 200 220" style="display:none">
     <path class="tail p-mane" d="M 65 162 C 32 155, 22 118, 46 102 C 58 95, 68 110, 62 126 C 72 132, 74 150, 65 162 Z" fill="#F2C88B" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
     <path class="p-body" d="M 56 192 C 50 155, 62 122, 100 122 C 138 122, 150 155, 144 192 Z" fill="#E39D54" stroke="#362820" stroke-width="2.5" stroke-linejoin="round"/>
     <path class="p-mane" d="M 48 122 Q 42 138 56 146 Q 60 162 78 162 Q 90 174 100 166 Q 110 174 122 162 Q 140 162 144 146 Q 158 138 152 122 Z" fill="#F2C88B" stroke="#362820" stroke-width="2.3" stroke-linejoin="round"/>
@@ -90,21 +92,61 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#1e293b;min-heigh
       <g class="mouth-b"><ellipse cx="100" cy="107" rx="6.5" ry="6" fill="#591C22" stroke="#1A110C" stroke-width="1.6"/><path d="M 95 108 Q 100 104 105 108 Q 102.5 113 100 113 Q 97.5 113 95 108 Z" fill="#FF8FA3"/></g>
     </g>
   </svg>
+  <!-- 3. Такса -->
+  <svg id="svg-dachshund" class="dog-svg" viewBox="0 0 220 220" style="display:none">
+    <path class="tail d-body" d="M 42 158 Q 14 146 18 124 Q 20 116 26 122 Q 25 142 46 152 Z" fill="#4A3222" stroke="#261710" stroke-width="2.5" stroke-linejoin="round"/>
+    <path class="d-body" d="M 42 162 C 38 140, 56 132, 95 132 L 136 132 C 156 132, 166 144, 162 166 C 158 180, 140 182, 118 182 L 62 182 C 46 182, 42 174, 42 162 Z" fill="#4A3222" stroke="#261710" stroke-width="2.5"/>
+    <path class="d-tan" d="M 134 138 C 150 138, 160 148, 156 166 C 152 176, 138 178, 128 172 C 124 158, 126 144, 134 138 Z" fill="#D98A48"/>
+    <path class="d-tan" d="M 54 176 L 52 198 C 52 204, 68 204, 68 198 L 70 178" fill="#D98A48" stroke="#261710" stroke-width="2.5" stroke-linecap="round"/>
+    <path class="d-tan" d="M 122 176 L 120 198 C 120 204, 136 204, 136 198 L 138 178" fill="#D98A48" stroke="#261710" stroke-width="2.5" stroke-linecap="round"/>
+    <g class="paw"><path class="d-tan" d="M 152 164 L 180 146 C 186 142, 194 152, 187 158 L 158 176" fill="#D98A48" stroke="#261710" stroke-width="2.5" stroke-linecap="round"/><circle cx="182" cy="151" r="2.2" fill="#F2A6B3"/><circle cx="178" cy="148" r="1.5" fill="#F2A6B3"/><circle cx="185" cy="154" r="1.5" fill="#F2A6B3"/></g>
+    <g class="head">
+      <path class="d-body" d="M 126 66 C 110 72, 106 106, 116 122 C 122 128, 132 118, 132 100 Z" fill="#4A3222" stroke="#261710" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="d-body" d="M 124 134 L 124 76 C 124 54, 166 54, 168 78 L 194 90 C 202 94, 200 108, 190 110 L 164 114 L 160 134" fill="#4A3222" stroke="#261710" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="d-tan" d="M 165 82 L 192 91 C 199 94, 198 106, 189 108 L 163 112 C 158 102, 158 90, 165 82 Z" fill="#D98A48"/>
+      <path class="d-body" d="M 140 72 C 124 80, 122 116, 134 132 C 142 138, 154 126, 152 104 Z" fill="#4A3222" stroke="#261710" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse class="d-tan" cx="156" cy="70" rx="4" ry="2.2" fill="#D98A48" transform="rotate(-15 156 70)"/>
+      <ellipse class="d-tan" cx="174" cy="72" rx="3.5" ry="2" fill="#D98A48" transform="rotate(15 174 72)"/>
+            <g class="eye-n"><circle cx="156" cy="80" r="4.8" fill="#1A0F0A"/><circle cx="154.5" cy="78" r="1.7" fill="#FFFFFF"/><circle cx="175" cy="81" r="4.5" fill="#1A0F0A"/><circle cx="173.5" cy="79" r="1.6" fill="#FFFFFF"/></g>
+      <g class="eye-h"><path d="M 151 81 Q 156 74 161 81" fill="none" stroke="#FFF4E6" stroke-width="2.5" stroke-linecap="round"/><path d="M 170 82 Q 175 75 180 82" fill="none" stroke="#FFF4E6" stroke-width="2.5" stroke-linecap="round"/></g>
+      <ellipse cx="154" cy="90" rx="4.2" ry="2.2" fill="#FF8FA3" opacity="0.75"/>
+      <ellipse cx="196" cy="95" rx="4.5" ry="3.8" fill="#1A0F0A"/>
+      <path class="mouth-n" d="M 176 104 Q 186 108 193 102" fill="none" stroke="#261710" stroke-width="2" stroke-linecap="round"/>
+      <g class="mouth-b"><path d="M 176 102 L 193 101 C 192 109, 182 111, 176 102 Z" fill="#591C22" stroke="#261710" stroke-width="1.5"/><path d="M 181 105 Q 186 103 189 106 Q 185 109 181 105 Z" fill="#FF8FA3"/></g>
+    </g>
+  </svg>
 </div>
 <script>
-const btn=document.getElementById('start-btn'),box=document.getElementById('pet-box'),nyMsg=document.getElementById('ny-msg'),snowWrap=document.getElementById('snow-wrap'),svgB=document.getElementById('svg-borzoi'),svgP=document.getElementById('svg-pek');
+const btn=document.getElementById('start-btn'),box=document.getElementById('pet-box'),nyMsg=document.getElementById('ny-msg'),snowWrap=document.getElementById('snow-wrap');
+const dogs=Array.from(box.querySelectorAll('.dog-svg'));
 btn.onclick=()=>{btn.style.display='none';box.style.display='block'};
-const bCoats=['#D99B66','#8C857B','#3E3A37','#F2E8DC'],pCoats=[{b:'#E39D54',m:'#F2C88B',e:'#4A352A',k:'#4A352A'},{b:'#F0D5A8',m:'#FAF0DC',e:'#6E5341',k:'#594233'},{b:'#A66A3E',m:'#C98E5B',e:'#2B1D16',k:'#2B1D16'},{b:'#38322E',m:'#544C46',e:'#1F1B18',k:'#26211E'},{b:'#FFFFFF',m:'#FAF7F2',e:'#C97A3D',k:'#4A352A'}],bgs=['#1e293b','#2c3e50','#1f3a3d','#34293f','#3b4a5e','#463834'];
-let isPek=false,bIdx=0,pIdx=0,bgIdx=0,snowOn=true,clicks=0;
+const allCoats=[
+  [{s:'#D99B66'},{s:'#8C857B'},{s:'#3E3A37'},{s:'#F2E8DC'}],
+  [{b:'#E39D54',m:'#F2C88B',e:'#4A352A',k:'#4A352A'},{b:'#F0D5A8',m:'#FAF0DC',e:'#6E5341',k:'#594233'},{b:'#A66A3E',m:'#C98E5B',e:'#2B1D16',k:'#2B1D16'},{b:'#38322E',m:'#544C46',e:'#1F1B18',k:'#26211E'},{b:'#FFFFFF',m:'#FAF7F2',e:'#C97A3D',k:'#4A352A'}],
+  [{db:'#4A3222',dt:'#D98A48'},{db:'#C86D3B',dt:'#E89E6B'},{db:'#6B442A',dt:'#D4956A'},{db:'#6E737B',dt:'#D6B49C'}]
+];
+const coatIdx=dogs.map(()=>0);
+let curDog=0,bgIdx=0,snowOn=true,clicks=0;
+const bgs=['#1e293b','#2c3e50','#1f3a3d','#34293f','#3b4a5e','#463834'];
 box.querySelector('.breed-btn').onclick=e=>{
-  e.stopPropagation();isPek=!isPek;
-  svgB.style.display=isPek?'none':'block';svgP.style.display=isPek?'block':'none';
+  e.stopPropagation();
+  dogs[curDog].style.display='none';
+  curDog=(curDog+1)%dogs.length;
+  dogs[curDog].style.display='block';
   box.style.animation='none';void box.offsetWidth;box.style.animation='popIn .45s cubic-bezier(.34,1.56,.64,1) forwards';
 };
 box.querySelector('.coat-btn').onclick=e=>{
   e.stopPropagation();
-  if(!isPek){bIdx=(bIdx+1)%bCoats.length;svgB.querySelectorAll('.b-spot').forEach(s=>s.setAttribute('fill',bCoats[bIdx]))}
-  else{pIdx=(pIdx+1)%pCoats.length;const c=pCoats[pIdx];svgP.querySelectorAll('.p-body').forEach(el=>el.setAttribute('fill',c.b));svgP.querySelectorAll('.p-mane').forEach(el=>el.setAttribute('fill',c.m));svgP.querySelectorAll('.p-ear').forEach(el=>el.setAttribute('fill',c.e));svgP.querySelectorAll('.p-mask').forEach(el=>el.setAttribute('fill',c.k))}
+  const list=allCoats[curDog];if(!list)return;
+  coatIdx[curDog]=(coatIdx[curDog]+1)%list.length;
+  const c=list[coatIdx[curDog]],svg=dogs[curDog];
+  if(c.s)svg.querySelectorAll('.b-spot').forEach(el=>el.setAttribute('fill',c.s));
+  if(c.b)svg.querySelectorAll('.p-body').forEach(el=>el.setAttribute('fill',c.b));
+  if(c.m)svg.querySelectorAll('.p-mane').forEach(el=>el.setAttribute('fill',c.m));
+  if(c.e)svg.querySelectorAll('.p-ear').forEach(el=>el.setAttribute('fill',c.e));
+  if(c.k)svg.querySelectorAll('.p-mask').forEach(el=>el.setAttribute('fill',c.k));
+  if(c.db)svg.querySelectorAll('.d-body').forEach(el=>el.setAttribute('fill',c.db));
+  if(c.dt)svg.querySelectorAll('.d-tan').forEach(el=>el.setAttribute('fill',c.dt));
 };
 box.querySelector('.bg-btn').onclick=e=>{e.stopPropagation();bgIdx=(bgIdx+1)%bgs.length;document.body.style.background=bgs[bgIdx]};
 const snowBtn=box.querySelector('.snow-btn');
@@ -117,7 +159,11 @@ let barkT,lastB=0;const words=['гав!','гав-гав!','тяф!','гав!','�
 function bark(){if(Date.now()-lastB<150)return;lastB=Date.now();clicks++;if(clicks===3)nyMsg.style.display='block';box.classList.remove('is-barking');void box.offsetWidth;box.classList.add('is-barking');clearTimeout(barkT);barkT=setTimeout(()=>box.classList.remove('is-barking'),320);const n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++){const b=document.createElement('div');b.className='bark';b.textContent=words[Math.floor(Math.random()*words.length)];b.style.left=(box.offsetWidth*.5-28)+'px';b.style.top=(box.offsetHeight*.5)+'px';const side=i%2===0?-1:1;b.style.setProperty('--tx',side*(75+Math.random()*85)+'px');b.style.setProperty('--ty',(-45-Math.random()*90)+'px');b.style.setProperty('--rot',side*(8+Math.random()*16)+'deg');box.appendChild(b);setTimeout(()=>b.remove(),1000)}}
 box.addEventListener('click',bark);box.addEventListener('mousemove',e=>pet(e.clientX,e.clientY));
 let moved=false;box.addEventListener('touchstart',()=>{moved=false},{passive:true});box.addEventListener('touchmove',e=>{moved=true;const t=e.touches.item(0);if(t)pet(t.clientX,t.clientY)},{passive:true});box.addEventListener('touchend',e=>{if(!moved&&!e.target.classList.contains('ctrl-btn'))bark()});
-</script></body></html>
+</script>
+</body>
+</html>
+
+
 
 
 
